@@ -1,6 +1,6 @@
 # Flashcard Generator
 
-> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.12**. A standalone fallback prompt is maintained as [`prompt-v7.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v7.md) for when the skill feature is unavailable. It matches flashcard-v3.8 and does not yet carry the v3.9 changes.
+> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.13**. A standalone fallback prompt is maintained as [`prompt-v8.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v8.md) for when the skill feature is unavailable. It matches flashcard-v3.8 with the gap card of v3.13, and does not yet carry the v3.9 to v3.12 changes.
 
 Generate study flashcards from PDF or Markdown content. Cards are terse, exam-aligned, and quick to self-grade during review.
 
@@ -27,7 +27,7 @@ This split is the result of testing across model versions: prescriptive style ru
 - **Practicals covered as methods**: What is measured and with what, what is kept constant, the reason for each key step, and the sources of error the material explains
 - **Judgement on exam-supplied content**: Constants and data values the exam supplies are left out. Equations and rules candidates use fluently are carded even when a formula booklet gives them; only a long, seldom-used supplied formula is left out, and each omission is listed
 - **Constrained final check**: Exactly three passes: name the condition on a card that is only true in context, resolve contradicting cards, and add one compare card per pair the source itself contrasts
-- **Six card types**: Definition (with reverse cards for terms only), recall, formula application, cloze, explain, enumeration
+- **Six card types**: Definition (with reverse cards for terms only), recall, formula application, gap, explain, enumeration
 - **Content-driven deck size**: No card-count targets; the material decides
 
 ## When to Use
@@ -64,7 +64,7 @@ The terse register is the priority: when any rule conflicts with brevity, brevit
 - **Definition**: forward card always; reverse card as a separate line for key terms only (terms the exam asks candidates to define). Only a term's definition is reversed, never a law, a principle, or a description of when something happens
 - **Recall**: single facts, values, units, equations
 - **Formula application**: for each main equation candidates are expected to calculate with, one worked single-step card with values and units beside its formula card, never multi-step
-- **Cloze**: one deletion per card, used sparingly, only where context cues recall without giving the answer away
+- **Gap**: a sentence with the words to recall marked as `{{c1::words}}`, Anki's cloze mark, one gap per card, used sparingly, only where context cues recall without giving the answer away
 - **Explain**: only where the source itself explains the reasoning and it is a likely exam point; mechanism stated in at most two sentences
 - **Enumeration**: one card per list item; a list answer may contain at most 3 items, and only if the source treats them as a single fact
 
@@ -101,7 +101,7 @@ No other compare cards are generated, and never two compare cards for the same d
 
 ## Output Format
 
-One card per line, question and answer separated by a single pipe. No preamble, headers, blank lines, or markdown in the output file.
+One card per line, question and answer separated by a single pipe. A gap card with no note is its marked sentence alone. No preamble, headers, blank lines, or markdown in the output file.
 
 ```
 What is the unit of electrical resistance? | Ohm (Ω)
@@ -109,7 +109,7 @@ Define specific heat capacity | The energy required to raise the temperature of 
 The energy required to raise the temperature of 1 kg of a substance by 1 °C - what quantity is this? | Specific heat capacity
 What is the equation for kinetic energy? | $E_k = \frac{1}{2}mv^2$
 What is the resistance of a component with 6 V across it and 2 A through it? | $R = \frac{V}{I} = \frac{6}{2} = 3\;\Omega$
-The SI unit of energy is the [...] | joule (J)
+The SI unit of energy is the {{c1::joule (J)}}
 What is an alpha particle? | Two protons and two neutrons (a helium-4 nucleus). Stopped by a few centimetres of air
 What is impulse? | The change in momentum of an object when a force acts on it, equal to force times time ($F t = \Delta p$)
 What happens to the internal energy of an insulated gas when it expands? | It decreases
@@ -150,6 +150,7 @@ Then trigger by asking for flashcards from source material.
 
 ## Version Notes
 
+- **flashcard-v3.13**: The Cloze card type becomes a gap card, taken from the NeuroCards generation prompt: the sentence with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a hint, which is Anki's own cloze mark and which NeuroCards imports as a gap card. A note shown with the answer may follow after ` | `, and a gap card without one is its sentence alone. The `[...]` blank with the words as the answer is gone
 - **flashcard-v3.12**: The Quizzes section moved to a skill of its own, `quiz-generator`, because several card rules contradict a multiple choice question (production rather than recognition, reverse cards, one `Question | Answer` line per card) and the model had to work out which ones to drop. The card rules are the same as in v3.10
 - **flashcard-v3.11**: A Quizzes section for multiple choice questions, written as a NeuroCards quiz file in TOML. Superseded by v3.12
 - **flashcard-v3.10**: Punctuation rule taken from the NeuroCards prompt: no em-dashes or semicolons on a card, and a reverse card ends ` - what term is this?` with a hyphen. The skill's own text no longer uses em-dashes

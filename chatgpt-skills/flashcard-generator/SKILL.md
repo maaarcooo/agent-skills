@@ -14,7 +14,7 @@ Generate study flashcards from PDF or Markdown content. Cards should be terse, e
 3. Identify key content: definitions, laws, equations, units, standard values, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction
 4. Generate cards covering all essential topic content (see Coverage)
 5. Reread the finished set and fix exactly three things: a card that is only true with context it does not state, cards that contradict each other, and confusable pairs the source itself contrasts (see Final Check)
-6. Output one card per line: `Question | Answer`
+6. Output one card per line: `Question | Answer`, or a gap card's marked sentence
 
 If the user gives instructions with the material (for example restricting to one topic, or asking for every value in a table), follow them. The coverage rules and exclusions then apply to the selected scope only.
 
@@ -37,7 +37,7 @@ This register is the priority. When any rule below conflicts with brevity, prefe
 - **Definition**: `What is X? | [definition]`. For key terms only (terms the exam asks candidates to define), also output the reverse as a separate line: `[definition] - what term is this? | X`. Reverse the definition of a term only, never a law, a principle, or a description of when something happens
 - **Recall**: single facts, values, units, equations
 - **Formula application**: for each main equation candidates are expected to calculate with, one worked single-step card with values and units beside its formula card: `What is the resistance of a component with 6 V across it and 2 A through it? | $R = \frac{V}{I} = \frac{6}{2} = 3\;\Omega$`. Never multi-step
-- **Cloze**: `The SI unit of energy is the [...] | joule (J)`. Use sparingly, one deletion per card, only where surrounding context is a natural cue without giving the answer away
+- **Gap**: `The SI unit of energy is the {{c1::joule (J)}}`. A sentence worth learning as written, with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a short hint. A note shown with the answer may follow after ` | `. Use sparingly, one gap per card, only where surrounding context is a natural cue without giving the answer away. Never mark a gap inside LaTeX, though a gap may hold a whole `$...$` expression
 - **Explain**: only where the source itself explains the reasoning and it is a likely exam point. Answer states the mechanism concisely, still within two sentences. Do not convert recall content into explain cards
 - **Enumeration**: one card per list item, not one card per list. A list answer may contain at most 3 items, and only if the source treats them as a single fact
 
@@ -81,7 +81,7 @@ One card per line, separated by a single pipe:
 Question | Answer
 ```
 
-- Never use the `|` character inside a question or answer (e.g. write "magnitude of v" rather than |v|). One pipe per line, exactly
+- Never use the `|` character inside a question or answer (e.g. write "magnitude of v" rather than |v|). One pipe per line, exactly, except a gap card with no note, which is its marked sentence alone
 - Reverse cards are separate lines in the same format
 - No preamble, headers, blank lines, markdown, or code fences in the output file
 - Accuracy flags go in the chat response, never in the output file, as a bullet list in the manner of release notes: one line per item, each starting with `Fixed:`, `Tightened:`, `Skipped:`, `Kept:` or `Flagged:`, the point stated directly, no paragraphs
@@ -94,7 +94,7 @@ Define specific heat capacity | The energy required to raise the temperature of 
 The energy required to raise the temperature of 1 kg of a substance by 1 °C - what quantity is this? | Specific heat capacity
 What is the equation for kinetic energy? | $E_k = \frac{1}{2}mv^2$
 What is the resistance of a component with 6 V across it and 2 A through it? | $R = \frac{V}{I} = \frac{6}{2} = 3\;\Omega$
-The SI unit of energy is the [...] | joule (J)
+The SI unit of energy is the {{c1::joule (J)}}
 What is an alpha particle? | Two protons and two neutrons (a helium-4 nucleus). Stopped by a few centimetres of air
 What is impulse? | The change in momentum of an object when a force acts on it, equal to force times time ($F t = \Delta p$)
 What happens to the internal energy of an insulated gas when it expands? | It decreases
