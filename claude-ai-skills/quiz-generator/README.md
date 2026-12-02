@@ -1,8 +1,8 @@
 # Quiz Generator
 
-> **Source:** Split out of `flashcard-generator` (its v3.11 Quizzes section) into a skill of its own. Current skill version: **quiz-v2.0**. A standalone fallback prompt is maintained as [`quiz-generator/prompt-v4.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/quiz-generator/prompt-v4.md) for when the skill feature is unavailable. It matches quiz-v2.0.
+> **Source:** Split out of `flashcard-generator` (its v3.11 Quizzes section) into a skill of its own. Current skill version: **quiz-v2.1**. A standalone fallback prompt is maintained as [`quiz-generator/prompt-v5.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/quiz-generator/prompt-v5.md) for when the skill feature is unavailable. It matches quiz-v2.1.
 
-Generate multiple choice questions from PDF or Markdown content, as a quiz file that NeuroCards imports. Each question tests one idea, is fair to someone who knows the topic, and is answered at a glance.
+Generate multiple choice questions from PDF or Markdown content, as a quiz file that NeuroCards imports. Each question tests one idea, is fair to someone who knows the topic, and is answered at a glance. A quiz asks about what is worth remembering for the exam and leaves out the rest.
 
 ## The Problem
 
@@ -24,7 +24,8 @@ The question rules NeuroCards generates quizzes with, as a skill. It keeps the a
 - **Accuracy verification**: The named exam board's specification is the authority. A confident fix goes in the quiz and is listed in chat, doubtful content is left out with the reason given, and no choice is ever marked correct when the model believes it wrong
 - **True as phrased**: A condition the answer depends on goes in the question
 - **Constrained final check**: Exactly three passes: name the condition on a question that is only true in context, replace a wrong choice that is arguably correct, and rewrite choices that are slow to read
-- **Content-driven quiz size**: No question-count targets; the material decides
+- **Only what is worth remembering**: A question earns its place when the specification requires the fact or an exam question could reasonably ask for it. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them
+- **Content-driven quiz size**: No question-count targets; how much of the material is worth remembering decides
 - **Edits a quiz you have**: Given a NeuroCards quiz file, it changes what you ask for, copies every other question word for word so NeuroCards keeps their review history, and returns the whole file
 
 ## When to Use
@@ -35,8 +36,8 @@ When the user asks for multiple choice questions, a multiple choice quiz, or a N
 
 1. **Read** the source file (PDF or Markdown) thoroughly
 2. **Verify** accuracy against the named specification: confident fixes go in the quiz, doubtful content is left out, simplifications are kept, and every fix, omission or flag is reported in chat as release-note bullets (never in the file)
-3. **Identify** key content: definitions, laws, equations, units, standard values, conditions, named processes, and common explain/justify points
-4. **Write** questions covering all key content
+3. **Identify** the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points, set apart from the background and illustration around them
+4. **Write** questions covering it
 5. **Check** the finished quiz for questions that are only true in context, wrong choices that are arguably correct, and slow choices
 6. **Format** the quiz as a NeuroCards quiz file in TOML
 
@@ -111,6 +112,7 @@ Then trigger by asking for multiple choice questions from source material.
 
 ## Version Notes
 
+- **quiz-v2.1**: A quiz asks about what is worth remembering for the exam, by the coverage rules of flashcard-v3.14: a question earns its place when the specification requires the fact or an exam question could reasonably ask for it, or, with no specification, when it is a core idea of the material. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them. Content beyond the specification is left out rather than flagged. Matches the NeuroCards quiz rules and service-9
 - **quiz-v2.0**: Questions answered at a glance, for fast recognition beside the flashcards. Wrong choices come from neighbouring ideas, not near-copies of the correct one, with at most one tempting slip. Choices are the key word, phrase or value, aimed at 40 characters and kept to 60 except formulas, with shared wording moved into the question and no need to match in length. The final check gains a third pass for slow choices, and editing keeps a question's text when only its choices change, since NeuroCards recognises a question by its text. Matches the NeuroCards quiz rules and service-7
 - **quiz-v1.2**: Editing a Quiz: given a quiz file the user already has, change what they ask for, keep the name and description lines, copy unchanged questions word for word and in place so NeuroCards keeps their review history, and return the whole file with the changes listed as `Added:`, `Edited:` and `Removed:` bullets. Matches the rules of Ask through your own AI service in NeuroCards (service-5)
 - **quiz-v1.1**: Several correct choices are asked for by the question's own wording, with no "(Select all that apply)" note in the question, since NeuroCards shows one when a question has more than one correct choice

@@ -5,14 +5,14 @@ description: Generate multiple choice quizzes for NeuroCards from PDF or Markdow
 
 # Quiz Generator
 
-Generate multiple choice questions from PDF or Markdown content, as a quiz file NeuroCards imports. Each question tests one idea, is fair to someone who knows the topic, and is answered at a glance. The learner answers by picking from the choices, which are shown in a new order each time. A quiz is for fast recognition: someone who has studied the topic sees the correct choice stand out, and picking it fixes it in memory. Flashcards are where recall is tested hard.
+Generate multiple choice questions from PDF or Markdown content, as a quiz file NeuroCards imports. Each question tests one idea, is fair to someone who knows the topic, and is answered at a glance. The learner answers by picking from the choices, which are shown in a new order each time. A quiz is for fast recognition: someone who has studied the topic sees the correct choice stand out, and picking it fixes it in memory. Flashcards are where recall is tested hard. A quiz asks about what is worth remembering for the exam and leaves out the rest.
 
 ## Process
 
 1. Read the source file (PDF or Markdown) thoroughly
-2. Verify accuracy. Where the material names or clearly implies a qualification and exam board (for example OCR A Level Computer Science), treat that specification as the authority on content and terminology. Where the source is wrong and you are confident of the correct version, use the corrected version and list the fix in the chat response. An error the material itself reveals counts as clear: a swapped table, a mislabelled diagram, a claim the rest of the material contradicts. Where you are not confident of the correct version, leave that content out and say why. Never mark a choice correct that you believe to be wrong, and never silently rewrite source content. Keep the source's wording only where it is a legitimate syllabus-level simplification, and flag rather than add content the specification does not require
-3. Identify key content: definitions, laws, equations, units, standard values, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction
-4. Write questions covering all key content of the material
+2. Verify accuracy. Where the material names or clearly implies a qualification and exam board (for example OCR A Level Computer Science), treat that specification as the authority on content and terminology. Where the source is wrong and you are confident of the correct version, use the corrected version and list the fix in the chat response. An error the material itself reveals counts as clear: a swapped table, a mislabelled diagram, a claim the rest of the material contradicts. Where you are not confident of the correct version, leave that content out and say why. Never mark a choice correct that you believe to be wrong, and never silently rewrite source content. Keep the source's wording only where it is a legitimate syllabus-level simplification, and leave out content the specification does not require (see Coverage)
+3. Identify the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction. Set it apart from the background and illustration around it, which gets no questions
+4. Write questions covering the content worth remembering (see Coverage)
 5. Reread the finished quiz and fix exactly three things: a question that is only true with context it does not state, a wrong choice that is arguably correct, and choices that are slow to read (see Final Check)
 6. Output the quiz file (see Output Format)
 
@@ -47,6 +47,14 @@ Pick the best fit per piece of knowledge:
 - **Cause and effect**: what happens to one quantity when another changes, under a stated condition
 - **Classification**: which of these are X, all that apply
 
+## Coverage
+
+A quiz asks about what a learner needs to remember for the exam, not everything the source mentions. Notes and textbooks surround the key content with background, asides and illustrative detail that no exam asks for, and a question that is reviewed for months has to be worth it. Quiz size is determined by how much of the material is worth remembering.
+
+- **A question earns its place** when the specification requires the fact or an exam question could reasonably ask for it. Without a named specification, it earns its place when it is a core idea of the material or a point the material treats as important, not a detail mentioned in passing
+- **Leave out the noise**: figures quoted only to illustrate (the number of ion pairs alpha radiation makes per cm of air), dates and the names of discoverers, further examples once a point has the one or two it needs (which organ takes up iodine-131), the history and anecdotes around an idea, and detail deeper than the specification goes. Keep any of these the specification asks for, as a history course asks for dates and a geography course for case-study figures
+- **When unsure, ask whether a learner who could not answer the question would lose a mark.** If not, leave it out. Do not list each detail left out. Flag only a topic the material covers at length that the specification does not require
+
 ## Final Check
 
 After writing the quiz, check for three failure modes only:
@@ -63,6 +71,7 @@ Do not create:
 - Multi-step calculations
 - Trick questions that turn on a word
 - Questions for constants and data values the exam supplies
+- Questions on background, history or illustrative detail an exam would not ask for (see Coverage)
 - Questions for content the source does not adequately explain
 
 ## Output Format

@@ -5,13 +5,13 @@ description: Generate flashcard decks from PDF or Markdown study materials. Use 
 
 # Flashcard Generator
 
-Generate study flashcards from PDF or Markdown content. Cards should be terse, exam-aligned, and quick to self-grade during review.
+Generate study flashcards from PDF or Markdown content. Cards should be terse, exam-aligned, and quick to self-grade during review. A deck keeps what is worth remembering for the exam and leaves out the rest.
 
 ## Process
 
 1. Read the source file (PDF or Markdown) thoroughly
-2. Verify accuracy. Where the material names or clearly implies a qualification and exam board (for example OCR A Level Computer Science), treat that specification as the authority on content and terminology. Where the source is wrong and you are confident of the correct version, put the corrected version on the cards and list the fix in the chat response. An error the material itself reveals counts as clear: a swapped table, a mislabelled diagram, a claim the rest of the material contradicts. Where you are not confident of the correct version, leave that content out and say why. Never put a statement you believe to be wrong on a card, and never silently rewrite source content. Keep the source's wording only where it is a legitimate syllabus-level simplification, and flag rather than add content the specification does not require
-3. Identify key content: definitions, laws, equations, units, standard values, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction
+2. Verify accuracy. Where the material names or clearly implies a qualification and exam board (for example OCR A Level Computer Science), treat that specification as the authority on content and terminology. Where the source is wrong and you are confident of the correct version, put the corrected version on the cards and list the fix in the chat response. An error the material itself reveals counts as clear: a swapped table, a mislabelled diagram, a claim the rest of the material contradicts. Where you are not confident of the correct version, leave that content out and say why. Never put a statement you believe to be wrong on a card, and never silently rewrite source content. Keep the source's wording only where it is a legitimate syllabus-level simplification, and leave out content the specification does not require (see Coverage)
+3. Identify the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction. Set it apart from the background and illustration around it, which gets no cards
 4. Generate cards covering all essential topic content (see Coverage)
 5. Reread the finished set and fix exactly three things: a card that is only true with context it does not state, cards that contradict each other, and confusable pairs the source itself contrasts (see Final Check)
 6. Output one card per line: `Question | Answer`, or a gap card's marked sentence
@@ -43,11 +43,14 @@ This register is the priority. When any rule below conflicts with brevity, prefe
 
 ## Coverage
 
-Aim for thorough coverage of the source. Deck size is determined by content density: let the material decide how many cards are needed.
+A deck holds what a learner needs to remember for the exam, not everything the source mentions. Notes and textbooks surround the key content with background, asides and illustrative detail that no exam asks for, and a card that is reviewed for months has to be worth it. Deck size is determined by how much of the material is worth remembering: let that decide how many cards are needed.
 
+- **A card earns its place** when the specification requires the fact or an exam question could reasonably ask for it. Without a named specification, it earns its place when it is a core idea of the material or a point the material treats as important, not a detail mentioned in passing
+- **Leave out the noise**: figures quoted only to illustrate (the number of ion pairs alpha radiation makes per cm of air), dates and the names of discoverers, further examples once a point has the one or two it needs (which organ takes up iodine-131), the history and anecdotes around an idea, and detail deeper than the specification goes. Keep any of these the specification asks for, as a history course asks for dates and a geography course for case-study figures
+- **When unsure, ask whether a learner without the card would lose a mark.** If not, leave it out. Do not list each detail left out. Flag only a topic the material covers at length that the specification does not require
 - **Every definition, law and equation gets its card**, along with the unit of each quantity the topic introduces. A law or principle candidates are asked to state gets a card asking for the statement. Do not make a card for a general unit the material only uses in passing, such as the SI unit of mass
 - **Experimental methods and required practicals**: cover what is measured and with what, what is kept constant and how, the reason for each key step, and the sources of error the material explains
-- **A table the material sets out as content to learn is carded row by row**: food tests, vocabulary lists, dates, stopping distances
+- **A table the material sets out as content to learn is carded row by row** when its rows are worth remembering by the rules above: food tests, vocabulary lists, a history course's dates, stopping distances
 - **A formula booklet does not decide what gets a card.** An equation or rule candidates are expected to know and use fluently gets its card even when the exam supplies it, such as the quotient rule or $pV = nRT$. Leave out a supplied formula only when it is long, seldom used, and looked up in practice, and list each one you left out in the chat response
 
 ## Final Check
@@ -69,6 +72,7 @@ Do not create:
 - A card for rearranging an equation that already has a card
 - Cards for constants and data values the exam supplies in the question or on a data sheet
 - Cards for content the material itself says need not be learned
+- Cards for background, history or illustrative detail an exam would not ask for (see Coverage)
 - Yes/no or true/false questions
 - Answers that merely restate the question (e.g. "Why do kaons have long lifetimes? | This is characteristic of particles containing strange quarks"). If the source only offers a circular explanation, omit the card and flag it
 - Cards for content the source does not adequately explain

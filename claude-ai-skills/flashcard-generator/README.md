@@ -1,12 +1,12 @@
 # Flashcard Generator
 
-> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.13**. A standalone fallback prompt is maintained as [`prompt-v8.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v8.md) for when the skill feature is unavailable. It matches flashcard-v3.8 with the gap card of v3.13, and does not yet carry the v3.9 to v3.12 changes.
+> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.14**. A standalone fallback prompt is maintained as [`prompt-v9.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v9.md) for when the skill feature is unavailable. It matches flashcard-v3.8 with the gap card of v3.13 and the coverage of v3.14, and does not yet carry the v3.9 to v3.12 changes.
 
-Generate study flashcards from PDF or Markdown content. Cards are terse, exam-aligned, and quick to self-grade during review.
+Generate study flashcards from PDF or Markdown content. Cards are terse, exam-aligned, and quick to self-grade during review. A deck keeps what is worth remembering for the exam and leaves out the rest.
 
 ## The Problem
 
-Creating effective flashcards manually is time-consuming and inconsistent. Poor card design (ambiguous phrasing, recognition-based questions, answers that leak other cards' content) undermines spaced repetition rather than supporting it. Factual errors in source notes get cemented through months of reviews. And model defaults drift across versions: the same prompt that produced clean, terse decks on one model produces padded, over-elaborated decks on the next.
+Creating effective flashcards manually is time-consuming and inconsistent. Poor card design (ambiguous phrasing, recognition-based questions, answers that leak other cards' content) undermines spaced repetition rather than supporting it. Factual errors in source notes get cemented through months of reviews, and so does noise: a deck that cards every figure, date and aside in the notes asks the learner to keep reviewing things no exam will ask. And model defaults drift across versions: the same prompt that produced clean, terse decks on one model produces padded, over-elaborated decks on the next.
 
 ## The Solution
 
@@ -28,7 +28,8 @@ This split is the result of testing across model versions: prescriptive style ru
 - **Judgement on exam-supplied content**: Constants and data values the exam supplies are left out. Equations and rules candidates use fluently are carded even when a formula booklet gives them; only a long, seldom-used supplied formula is left out, and each omission is listed
 - **Constrained final check**: Exactly three passes: name the condition on a card that is only true in context, resolve contradicting cards, and add one compare card per pair the source itself contrasts
 - **Six card types**: Definition (with reverse cards for terms only), recall, formula application, gap, explain, enumeration
-- **Content-driven deck size**: No card-count targets; the material decides
+- **Only what is worth remembering**: A card earns its place when the specification requires the fact or an exam question could reasonably ask for it. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them
+- **Content-driven deck size**: No card-count targets; how much of the material is worth remembering decides
 
 ## When to Use
 
@@ -38,8 +39,8 @@ When the user asks for flashcards, a flashcard deck, or study cards from source 
 
 1. **Read** the source file (PDF or Markdown) thoroughly
 2. **Verify** accuracy against the named specification: confident fixes go on the cards, doubtful content is left out, simplifications are kept, and every fix, omission or flag is reported in chat as release-note bullets (never in the output file)
-3. **Identify** key content: definitions, laws, equations, units, standard values, conditions, named processes, and common explain/justify points
-4. **Generate** cards covering all essential topic content: every definition, law and equation, the unit of each quantity the topic introduces, practical methods, and tables the material sets out as content to learn
+3. **Identify** the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points, set apart from the background and illustration around them
+4. **Generate** cards covering it: every definition, law and equation, the unit of each quantity the topic introduces, practical methods, and tables the material sets out as content to learn
 5. **Check** the finished set for cards that are only true in context, contradictions, and source-contrasted pairs only
 6. **Format** output as one card per line: `Question | Answer`
 
@@ -72,9 +73,14 @@ Compare/contrast cards are not a free card type: they are generated only by the 
 
 ## Coverage
 
+A deck holds what a learner needs to remember for the exam, not everything the source mentions.
+
+- **A card earns its place** when the specification requires the fact or an exam question could reasonably ask for it. Without a named specification, when it is a core idea of the material or a point the material treats as important
+- **The noise is left out**: figures quoted only to illustrate, dates and discoverers' names, further examples once a point has the one or two it needs, history and anecdotes around an idea, and detail deeper than the specification goes, unless the specification asks for them (a history course's dates, a geography course's case-study figures)
+- **When unsure**: would a learner without the card lose a mark? If not, it is left out. Details left out are not listed one by one
 - **Every definition, law and equation gets its card**, with the unit of each quantity the topic introduces. A law candidates are asked to state gets a card asking for the statement. General units the material only uses in passing (the SI unit of mass) get no card
 - **Experimental methods and required practicals**: what is measured and with what, what is kept constant and how, the reason for each key step, and the sources of error the material explains
-- **Tables the material sets out as content to learn** are carded row by row
+- **Tables the material sets out as content to learn** are carded row by row when their rows are worth remembering
 - **A formula booklet does not decide what gets a card**: an equation or rule candidates are expected to know and use fluently is carded even when the exam supplies it (the quotient rule, $pV = nRT$). A supplied formula is left out only when it is long, seldom used and looked up in practice, and each one left out is listed in chat
 
 ## Final Check
@@ -94,6 +100,7 @@ No other compare cards are generated, and never two compare cards for the same d
 - A card for rearranging an equation that already has a card
 - Constants and data values the exam supplies in the question or on a data sheet
 - Content the material itself says need not be learned
+- Background, history or illustrative detail an exam would not ask for
 - Yes/no or true/false questions
 - Answers that merely restate the question (omitted and flagged instead)
 - Cards for content the source does not adequately explain
@@ -150,6 +157,7 @@ Then trigger by asking for flashcards from source material.
 
 ## Version Notes
 
+- **flashcard-v3.14**: A deck keeps what is worth remembering for the exam. "Aim for thorough coverage of the source" is gone: a card earns its place when the specification requires the fact or an exam question could reasonably ask for it, or, with no specification, when it is a core idea of the material. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them, and the test when unsure is whether a learner without the card would lose a mark. Content beyond the specification is left out rather than flagged, with only a topic the material covers at length flagged. Prompted by A-Level Physics cards on the ion pairs each radiation makes per cm of air and on which radiation radon emits, which neither the specification nor nine years of papers ask
 - **flashcard-v3.13**: The Cloze card type becomes a gap card, taken from the NeuroCards generation prompt: the sentence with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a hint, which is Anki's own cloze mark and which NeuroCards imports as a gap card. A note shown with the answer may follow after ` | `, and a gap card without one is its sentence alone. The `[...]` blank with the words as the answer is gone
 - **flashcard-v3.12**: The Quizzes section moved to a skill of its own, `quiz-generator`, because several card rules contradict a multiple choice question (production rather than recognition, reverse cards, one `Question | Answer` line per card) and the model had to work out which ones to drop. The card rules are the same as in v3.10
 - **flashcard-v3.11**: A Quizzes section for multiple choice questions, written as a NeuroCards quiz file in TOML. Superseded by v3.12

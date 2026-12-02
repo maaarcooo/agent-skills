@@ -13,8 +13,8 @@ Skills are grouped by target platform. Each platform directory contains independ
 | Skill | Purpose | Current Version | Status |
 |-------|---------|-----------------|--------|
 | [extracting-pdfs](#extracting-pdfs) | Extract and clean PDF content to markdown | - | Active |
-| [flashcard-generator](#flashcard-generator) | Generate flashcard decks from study materials | flashcard-v3.13 | Active |
-| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.0 | Active |
+| [flashcard-generator](#flashcard-generator) | Generate flashcard decks from study materials | flashcard-v3.14 | Active |
+| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.1 | Active |
 | [revision-notes-generator](#revision-notes-generator) | Create concise revision notes from study materials | notes-v3.6 | Active |
 | [handoff](#handoff) | Create structured handoff documents for session continuity | - | Active |
 | [discuss](#discuss) | Discuss and clarify direction before starting work | - | Active |
@@ -107,7 +107,7 @@ Use "extracting-pdfs" skill to convert this pdf into a markdown file.
 
 Generate study flashcards from PDF or Markdown content. Card design follows evidence-based principles with six specialised card types, built-in interference checking, coverage guidance prioritised by examinability, and LaTeX equation support (KaTeX-compatible).
 
-**Current version:** `flashcard-v3.13`
+**Current version:** `flashcard-v3.14`
 
 > **Full documentation:** See [`claude-ai-skills/flashcard-generator/README.md`](claude-ai-skills/flashcard-generator/README.md) for design principles, card types, output format, and card design rules.
 
@@ -131,11 +131,11 @@ or code fences. The raw output will be saved directly to a text file.
 
 ### Quiz Generator
 
-Generate multiple choice questions from PDF or Markdown content, as a quiz file that NeuroCards imports. Keeps the accuracy pass of the flashcard generator and replaces the card rules with rules for questions and their choices: questions answered at a glance, up to four short choices whose wrong ones come from neighbouring ideas with at most one tempting slip, no "all of the above", and a short explanation where the answer is not plain recall.
+Generate multiple choice questions from PDF or Markdown content, as a quiz file that NeuroCards imports. Keeps the accuracy pass of the flashcard generator and replaces the card rules with rules for questions and their choices: questions answered at a glance, up to four short choices whose wrong ones come from neighbouring ideas with at most one tempting slip, no "all of the above", and a short explanation where the answer is not plain recall. It asks only about what is worth remembering for the exam.
 
 Given a quiz file exported from NeuroCards, it also changes what you ask for and returns the whole file, with every other question copied word for word so NeuroCards keeps their review history.
 
-**Current version:** `quiz-v2.0`
+**Current version:** `quiz-v2.1`
 
 > **Full documentation:** See [`claude-ai-skills/quiz-generator/README.md`](claude-ai-skills/quiz-generator/README.md) for the question rules, output format and final check.
 
@@ -285,7 +285,7 @@ The original PDF conversion skill using visual PDF understanding.
 
 ## Versioning
 
-This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.13` for `flashcard-generator`, `quiz-v2.0` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
+This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.14` for `flashcard-generator`, `quiz-v2.1` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
 
 ## License
 
