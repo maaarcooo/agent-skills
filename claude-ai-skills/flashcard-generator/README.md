@@ -1,6 +1,6 @@
 # Flashcard Generator
 
-> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.14**. A standalone fallback prompt is maintained as [`prompt-v9.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v9.md) for when the skill feature is unavailable. It matches flashcard-v3.8 with the gap card of v3.13 and the coverage of v3.14, and does not yet carry the v3.9 to v3.12 changes.
+> **Source:** Evolved from [flashcard-generator/prompt-v4.txt](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v4.txt). Current skill version: **flashcard-v3.15**. A standalone fallback prompt is maintained as [`prompt-v10.md`](https://github.com/maaarcooo/llm-custom-instructions/blob/main/flashcard-generator/prompt-v10.md) for when the skill feature is unavailable. It matches flashcard-v3.8 with the gap card of v3.13, the coverage of v3.14 and the Core cards of v3.15, and does not yet carry the v3.9 to v3.12 changes.
 
 Generate study flashcards from PDF or Markdown content. Cards are terse, exam-aligned, and quick to self-grade during review. A deck keeps what is worth remembering for the exam and leaves out the rest.
 
@@ -30,6 +30,7 @@ This split is the result of testing across model versions: prescriptive style ru
 - **Six card types**: Definition (with reverse cards for terms only), recall, formula application, gap, explain, enumeration
 - **Only what is worth remembering**: A card earns its place when the specification requires the fact or an exam question could reasonably ask for it. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them
 - **Content-driven deck size**: No card-count targets; how much of the material is worth remembering decides
+- **Core cards**: About a quarter to a third of a deck is marked Core, the foundation a pass-grade answer can't do without, which NeuroCards puts first among new cards
 
 ## When to Use
 
@@ -157,6 +158,7 @@ Then trigger by asking for flashcards from source material.
 
 ## Version Notes
 
+- **flashcard-v3.15**: Core cards. About a quarter to a third of a deck, the definitions, key facts, equations and methods that a pass-grade answer can't do without, end their line with ` | Core`, and the file opens with Anki's `#separator:pipe` and `#tags column:3` lines so NeuroCards and Anki read the third field as tags. At most one of two similar cards is Core, only the definition of a reverse pair, and never higher-tier or extension content. NeuroCards puts Core cards first among a learner's new cards. The measure is the one the NeuroCards catalog's Core pass used (December 2026) and matches the generation prompt and service-10
 - **flashcard-v3.14**: A deck keeps what is worth remembering for the exam. "Aim for thorough coverage of the source" is gone: a card earns its place when the specification requires the fact or an exam question could reasonably ask for it, or, with no specification, when it is a core idea of the material. Figures quoted only to illustrate, dates and discoverers, extra examples, history and anecdotes are left out unless the specification asks for them, and the test when unsure is whether a learner without the card would lose a mark. Content beyond the specification is left out rather than flagged, with only a topic the material covers at length flagged. Prompted by A-Level Physics cards on the ion pairs each radiation makes per cm of air and on which radiation radon emits, which neither the specification nor nine years of papers ask
 - **flashcard-v3.13**: The Cloze card type becomes a gap card, taken from the NeuroCards generation prompt: the sentence with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a hint, which is Anki's own cloze mark and which NeuroCards imports as a gap card. A note shown with the answer may follow after ` | `, and a gap card without one is its sentence alone. The `[...]` blank with the words as the answer is gone
 - **flashcard-v3.12**: The Quizzes section moved to a skill of its own, `quiz-generator`, because several card rules contradict a multiple choice question (production rather than recognition, reverse cards, one `Question | Answer` line per card) and the model had to work out which ones to drop. The card rules are the same as in v3.10

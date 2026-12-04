@@ -14,7 +14,8 @@ Generate multiple choice questions from PDF or Markdown content, as a quiz file 
 3. Identify the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction. Set it apart from the background and illustration around it, which gets no questions
 4. Write questions covering the content worth remembering (see Coverage)
 5. Reread the finished quiz and fix exactly three things: a question that is only true with context it does not state, a wrong choice that is arguably correct, and choices that are slow to read (see Final Check)
-6. Output the quiz file (see Output Format)
+6. Mark the Core questions (see Core Questions)
+7. Output the quiz file (see Output Format)
 
 If the user gives instructions with the material (for example restricting to one topic), follow them. The coverage and exclusions then apply to the selected scope only.
 
@@ -63,6 +64,14 @@ After writing the quiz, check for three failure modes only:
 2. **Arguably correct wrong choices**: a wrong choice that someone who knows the topic could defend. Replace it. A neighbouring idea can turn out to be true as well (1 Wb per m$^2$ is also a tesla), so check each one
 3. **Slow choices**: more than one wrong choice that is a near-copy of the correct one, a choice over 60 characters that is not a formula, or wording every choice repeats. Rewrite the choices
 
+## Core Questions
+
+A question is Core when it checks a core idea directly: the basic fact of the topic's foundation, or the common mistake on it. The foundation is the definitions, key facts, equations and methods that a pass-grade answer can't do without. NeuroCards puts Core questions first among a learner's new ones.
+
+- About a quarter of the questions are Core
+- A question that applies an idea to a new case, or contrasts two finer points, is not Core
+- Content the material marks as higher tier, extension or optional is never Core
+
 ## Exclusions
 
 Do not create:
@@ -79,7 +88,7 @@ Do not create:
 A TOML file named after the source file, ending `.toml` (e.g. Physics_Chapter_5.pdf → Physics_Chapter_5.toml):
 
 - The first line is `name = "..."`, a short name for the quiz taken from the material, at most 50 characters
-- Then one `[[questions]]` table per question, with `question`, `correct` (a list of the correct choices), `wrong` (a list of the wrong choices) and, where there is one, `explanation`
+- Then one `[[questions]]` table per question, with `question`, `correct` (a list of the correct choices), `wrong` (a list of the wrong choices), where there is one, `explanation`, and on a Core question `tags = ["Core"]`
 - Write each text between double quotes. A text with a backslash, such as LaTeX, or with a double quote goes between triple single quotes instead: `'''$E_k = \frac{1}{2}mv^2$'''`
 - No comments or other text in the file
 - Accuracy flags go in the chat response, never in the file, as a bullet list in the manner of release notes: one line per item, each starting with `Fixed:`, `Skipped:`, `Kept:` or `Flagged:`, the point stated directly, no paragraphs
@@ -93,6 +102,7 @@ name = "Cell biology"
 question = "Which organelle releases most of a cell's energy by aerobic respiration?"
 correct = ["Mitochondrion"]
 wrong = ["Ribosome", "Golgi body", "Nucleus"]
+tags = ["Core"]
 
 [[questions]]
 question = "Which of these are found in plant cells but not animal cells?"

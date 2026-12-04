@@ -14,7 +14,8 @@ Generate study flashcards from PDF or Markdown content. Cards should be terse, e
 3. Identify the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction. Set it apart from the background and illustration around it, which gets no cards
 4. Generate cards covering all essential topic content (see Coverage)
 5. Reread the finished set and fix exactly three things: a card that is only true with context it does not state, cards that contradict each other, and confusable pairs the source itself contrasts (see Final Check)
-6. Output one card per line: `Question | Answer`, or a gap card's marked sentence
+6. Mark the Core cards (see Core Cards)
+7. Output one card per line: `Question | Answer`, or a gap card's marked sentence, with `| Core` on a Core card
 
 If the user gives instructions with the material (for example restricting to one topic, or asking for every value in a table), follow them. The coverage rules and exclusions then apply to the selected scope only.
 
@@ -77,28 +78,41 @@ Do not create:
 - Answers that merely restate the question (e.g. "Why do kaons have long lifetimes? | This is characteristic of particles containing strange quarks"). If the source only offers a circular explanation, omit the card and flag it
 - Cards for content the source does not adequately explain
 
+## Core Cards
+
+Core cards are the topic's foundation: the definitions, key facts, equations and methods that a pass-grade answer can't do without and that the rest of the topic builds on. NeuroCards puts them first among a learner's new cards, so the foundation is learnt before the rest.
+
+- About a quarter to a third of the cards are Core. A deck that is the spine of its topic can reach 40%, never more than 45%
+- When two cards say much the same thing, at most one is Core, the more basic. Of a key term's definition and reverse cards, only the definition is Core
+- Content the material marks as higher tier, extension or optional is never Core
+
 ## Output Format
 
-One card per line, separated by a single pipe:
+The file opens with two lines that tell NeuroCards and Anki the third field holds tags, then one card per line, its fields separated by pipes:
 
 ```
+#separator:pipe
+#tags column:3
 Question | Answer
+Question | Answer | Core
 ```
 
-- Never use the `|` character inside a question or answer (e.g. write "magnitude of v" rather than |v|). One pipe per line, exactly, except a gap card with no note, which is its marked sentence alone
+- Never use the `|` character inside a question or answer (e.g. write "magnitude of v" rather than |v|). One pipe per line, or two on a Core card. A gap card with no note is its marked sentence alone, or `sentence | | Core` when it is Core
 - Reverse cards are separate lines in the same format
-- No preamble, headers, blank lines, markdown, or code fences in the output file
+- After the two opening lines, no preamble, headers, blank lines, markdown, or code fences in the output file
 - Accuracy flags go in the chat response, never in the output file, as a bullet list in the manner of release notes: one line per item, each starting with `Fixed:`, `Tightened:`, `Skipped:`, `Kept:` or `Flagged:`, the point stated directly, no paragraphs
 
 **Example output:**
 
 ```
-What is the unit of electrical resistance? | Ohm (Ω)
-Define specific heat capacity | The energy required to raise the temperature of 1 kg of a substance by 1 °C
+#separator:pipe
+#tags column:3
+What is the unit of electrical resistance? | Ohm (Ω) | Core
+Define specific heat capacity | The energy required to raise the temperature of 1 kg of a substance by 1 °C | Core
 The energy required to raise the temperature of 1 kg of a substance by 1 °C - what quantity is this? | Specific heat capacity
-What is the equation for kinetic energy? | $E_k = \frac{1}{2}mv^2$
+What is the equation for kinetic energy? | $E_k = \frac{1}{2}mv^2$ | Core
 What is the resistance of a component with 6 V across it and 2 A through it? | $R = \frac{V}{I} = \frac{6}{2} = 3\;\Omega$
-The SI unit of energy is the {{c1::joule (J)}}
+The SI unit of energy is the {{c1::joule (J)}} | | Core
 What is an alpha particle? | Two protons and two neutrons (a helium-4 nucleus). Stopped by a few centimetres of air
 What is impulse? | The change in momentum of an object when a force acts on it, equal to force times time ($F t = \Delta p$)
 What happens to the internal energy of an insulated gas when it expands? | It decreases

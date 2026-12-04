@@ -13,8 +13,8 @@ Skills are grouped by target platform. Each platform directory contains independ
 | Skill | Purpose | Current Version | Status |
 |-------|---------|-----------------|--------|
 | [extracting-pdfs](#extracting-pdfs) | Extract and clean PDF content to markdown | - | Active |
-| [flashcard-generator](#flashcard-generator) | Generate flashcard decks from study materials | flashcard-v3.14 | Active |
-| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.1 | Active |
+| [flashcard-generator](#flashcard-generator) | Generate flashcard decks from study materials | flashcard-v3.15 | Active |
+| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.2 | Active |
 | [revision-notes-generator](#revision-notes-generator) | Create concise revision notes from study materials | notes-v3.6 | Active |
 | [handoff](#handoff) | Create structured handoff documents for session continuity | - | Active |
 | [discuss](#discuss) | Discuss and clarify direction before starting work | - | Active |
@@ -105,9 +105,9 @@ Use "extracting-pdfs" skill to convert this pdf into a markdown file.
 
 ### Flashcard Generator
 
-Generate study flashcards from PDF or Markdown content. Card design follows evidence-based principles with six specialised card types, built-in interference checking, coverage guidance prioritised by examinability, and LaTeX equation support (KaTeX-compatible).
+Generate study flashcards from PDF or Markdown content. Card design follows evidence-based principles with six specialised card types, built-in interference checking, coverage guidance prioritised by examinability, and LaTeX equation support (KaTeX-compatible). The foundation of each deck is marked Core, which NeuroCards puts first among new cards.
 
-**Current version:** `flashcard-v3.14`
+**Current version:** `flashcard-v3.15`
 
 > **Full documentation:** See [`claude-ai-skills/flashcard-generator/README.md`](claude-ai-skills/flashcard-generator/README.md) for design principles, card types, output format, and card design rules.
 
@@ -122,9 +122,11 @@ Output the deck as a .txt file, and named it after the topic title.
 
 ```
 Create a flashcard deck from the attached study materials using the "flashcard-generator" skill.
-Output only the flashcard lines in the format "Question | Answer", one per line.
-Do not include any preamble, headers, explanations, markdown formatting,
-or code fences. The raw output will be saved directly to a text file.
+Output only the file as the skill's Output Format gives it: the two opening
+#separator and #tags lines, then the flashcard lines, "Question | Answer" or
+"Question | Answer | Core", one per line. Do not include any other preamble,
+headers, explanations, markdown formatting, or code fences. The raw output
+will be saved directly to a text file.
 ```
 
 ---
@@ -135,7 +137,7 @@ Generate multiple choice questions from PDF or Markdown content, as a quiz file 
 
 Given a quiz file exported from NeuroCards, it also changes what you ask for and returns the whole file, with every other question copied word for word so NeuroCards keeps their review history.
 
-**Current version:** `quiz-v2.1`
+**Current version:** `quiz-v2.2`
 
 > **Full documentation:** See [`claude-ai-skills/quiz-generator/README.md`](claude-ai-skills/quiz-generator/README.md) for the question rules, output format and final check.
 
@@ -285,7 +287,7 @@ The original PDF conversion skill using visual PDF understanding.
 
 ## Versioning
 
-This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.14` for `flashcard-generator`, `quiz-v2.1` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
+This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.15` for `flashcard-generator`, `quiz-v2.2` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
 
 ## License
 
