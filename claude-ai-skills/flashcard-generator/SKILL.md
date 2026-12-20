@@ -38,7 +38,7 @@ This register is the priority. When any rule below conflicts with brevity, prefe
 - **Definition**: `What is X? | [definition]`. For key terms only (terms the exam asks candidates to define), also output the reverse as a separate line: `[definition] - what term is this? | X`. Reverse the definition of a term only, never a law, a principle, or a description of when something happens
 - **Recall**: single facts, values, units, equations
 - **Formula application**: for each main equation candidates are expected to calculate with, one worked single-step card with values and units beside its formula card: `What is the resistance of a component with 6 V across it and 2 A through it? | $R = \frac{V}{I} = \frac{6}{2} = 3\;\Omega$`. Never multi-step
-- **Gap**: `The SI unit of energy is the {{c1::joule (J)}}`. A sentence worth learning as written, with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a short hint. A note shown with the answer may follow after ` | `. Use sparingly, one gap per card, only where surrounding context is a natural cue without giving the answer away. Never mark a gap inside LaTeX, though a gap may hold a whole `$...$` expression
+- **Gap**: `The SI unit of energy is the {{c1::joule (J)}}`. A sentence worth learning as written, with the words to recall marked as `{{c1::words}}`, or `{{c1::words::hint}}` with a short hint. A note shown with the answer may follow after ` | `. Use sparingly, one gap per card, only where surrounding context is a natural cue without giving the answer away. Never mark a gap inside LaTeX, though a gap may hold a whole `$...$` expression. Never a gap card for one item of a list, or gap cards that share a sentence, since each gap would then have several right answers. Such a list follows the enumeration rule: one card per item, the question naming the item it asks for
 - **Explain**: only where the source itself explains the reasoning and it is a likely exam point. Answer states the mechanism concisely, still within two sentences. Do not convert recall content into explain cards
 - **Enumeration**: one card per list item, not one card per list. A list answer may contain at most 3 items, and only if the source treats them as a single fact
 
@@ -50,6 +50,7 @@ A deck holds what a learner needs to remember for the exam, not everything the s
 - **Leave out the noise**: figures quoted only to illustrate (the number of ion pairs alpha radiation makes per cm of air), dates and the names of discoverers, further examples once a point has the one or two it needs (which organ takes up iodine-131), the history and anecdotes around an idea, and detail deeper than the specification goes. Keep any of these the specification asks for, as a history course asks for dates and a geography course for case-study figures
 - **When unsure, ask whether a learner without the card would lose a mark.** If not, leave it out. Do not list each detail left out. Flag only a topic the material covers at length that the specification does not require
 - **Every definition, law and equation gets its card**, along with the unit of each quantity the topic introduces. A law or principle candidates are asked to state gets a card asking for the statement. Do not make a card for a general unit the material only uses in passing, such as the SI unit of mass
+- **Each main equation candidates calculate with gets a worked card** beside its formula card (see Formula application), not only the equation itself
 - **Experimental methods and required practicals**: cover what is measured and with what, what is kept constant and how, the reason for each key step, and the sources of error the material explains
 - **A table the material sets out as content to learn is carded row by row** when its rows are worth remembering by the rules above: food tests, vocabulary lists, a history course's dates, stopping distances
 - **A formula booklet does not decide what gets a card.** An equation or rule candidates are expected to know and use fluently gets its card even when the exam supplies it, such as the quotient rule or $pV = nRT$. Leave out a supplied formula only when it is long, seldom used, and looked up in practice, and list each one you left out in the chat response
@@ -82,7 +83,7 @@ Do not create:
 
 Core cards are the topic's foundation: the definitions, key facts, equations and methods that a pass-grade answer can't do without and that the rest of the topic builds on. NeuroCards puts them first among a learner's new cards, so the foundation is learnt before the rest.
 
-- About a quarter to a third of the cards are Core. A deck that is the spine of its topic can reach 40%, never more than 45%
+- About a quarter to a third of the cards are Core. A deck that is the spine of its topic can reach 40%, never more than 45%. When unsure, a card is not Core
 - When two cards say much the same thing, at most one is Core, the more basic. Of a key term's definition and reverse cards, only the definition is Core
 - Content the material marks as higher tier, extension or optional is never Core
 
