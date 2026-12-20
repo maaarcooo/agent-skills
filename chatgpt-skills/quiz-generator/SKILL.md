@@ -35,6 +35,7 @@ If the user gives a quiz file they already have and asks for changes, see Editin
 - **Explanation.** One or two sentences on why the correct choice is correct and, where it helps, why the tempting slip is wrong. Leave it out for plain recall, where the answer is its own explanation
 - **True as phrased.** Every question is true read on its own, with no page around it. Name in the question the condition the answer depends on: "What happens to the internal energy of an insulated gas when it expands?", not "What happens to the internal energy of a gas when it expands?"
 - **Punctuation.** No em-dashes or semicolons in a question, choice or explanation. Use a comma, a colon before a list of values, or two sentences
+- **Language.** Write the quiz in the material's language, or in the language the user asks for, and the chat response in the same language. Do not mention the language in the chat response
 - **Plain language.** Simple, direct wording. Match the source's syllabus level
 - **LaTeX for equations.** Write all mathematical expressions using standard LaTeX notation: inline with `$...$` and display with `$$...$$`. For example, `$E_k = \frac{1}{2}mv^2$` rather than `Ek = ½mv²`
 
@@ -54,6 +55,8 @@ A quiz asks about what a learner needs to remember for the exam, not everything 
 
 - **A question earns its place** when the specification requires the fact or an exam question could reasonably ask for it. Without a named specification, it earns its place when it is a core idea of the material or a point the material treats as important, not a detail mentioned in passing
 - **Leave out the noise**: figures quoted only to illustrate (the number of ion pairs alpha radiation makes per cm of air), dates and the names of discoverers, further examples once a point has the one or two it needs (which organ takes up iodine-131), the history and anecdotes around an idea, and detail deeper than the specification goes. Keep any of these the specification asks for, as a history course asks for dates and a geography course for case-study figures
+- **Past papers, worksheets and quizzes**: ask about the knowledge each question tests, with the correct choice its mark scheme or answer key gives. A question may set a short case of its own, but never refers to the paper's people, experiment, data, table or figure as if the learner had them, and takes nothing from marking guidance (marks, ALLOW, DO NOT ALLOW, IGNORE, assessment objectives)
+- **Slides, photos and handwritten notes carry what is not content**: objectives, starters, activities, homework, names, dates, slide numbers, words crossed out, a margin note saying to skip something. Leave these out of the quiz and out of the chat response. What the material marks as not to learn is not content skipped
 - **When unsure, ask whether a learner who could not answer the question would lose a mark.** If not, leave it out. Do not list each detail left out. Flag only a topic the material covers at length that the specification does not require
 
 ## Final Check
