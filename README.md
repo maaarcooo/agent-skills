@@ -27,6 +27,8 @@ Skills are grouped by target platform. Each platform directory contains independ
 | [discuss (Claude Code)](#discuss-claude-code) | `/discuss` command for clarifying direction before work | Active |
 | [handoff (Claude Code)](#handoff-claude-code) | `/handoff` slash command for session handoff | Active |
 | [resume](#resume) | `/resume` slash command to continue from a handoff | Active |
+| [long-run](#long-run) | `/long-run` for an unattended run of hours or days on an app | Active |
+| [app-style](#app-style) | The shared look and UI standard for my SwiftUI apps | Active |
 
 ### ChatGPT Skills
 
@@ -67,8 +69,10 @@ agent-skills/
 │   ├── quiz-generator/
 │   └── revision-notes-generator/
 ├── claude-code-skills/                 # Claude Code slash commands
+│   ├── app-style/
 │   ├── discuss/
 │   ├── handoff/
+│   ├── long-run/
 │   └── resume/
 ├── chatgpt-skills/                    # Skills exported from ChatGPT
 │   ├── flashcard-generator/
@@ -195,7 +199,7 @@ Support requests for intellectual understanding with explanations adapted to the
 
 ## Claude Code Skills
 
-Slash commands designed for the Claude Code CLI. These are installed at user-level (`~/.claude/skills/`) and invoked with `/command` syntax.
+Slash commands designed for the Claude Code CLI. These are installed at user-level (`~/.claude/skills/`) and invoked with `/command` syntax. `long-run` and `app-style` are linked there rather than copied (`ln -s "$PWD/claude-code-skills/long-run" ~/.claude/skills/long-run`), so edits made while they're in use land here.
 
 ---
 
@@ -218,6 +222,20 @@ A `/handoff` slash command for Claude Code that generates structured handoff doc
 A `/resume` slash command that loads a handoff document and gets you productive immediately. Companion to `/handoff` — it finds the most recent handoff (or a specific one you name), reads it, reviews the key files listed in it, and continues from the next step.
 
 > **Full documentation:** See [`claude-code-skills/resume/README.md`](claude-code-skills/resume/README.md) for usage and the handoff/resume workflow.
+
+---
+
+### Long Run
+
+A `/long-run <goal>` command for an unattended run of hours or days on an app: overnight, through the next day, or longer. The agent agrees a plan with you, then works through it alone without stopping for time. It finds each fix's cause, builds it, checks it by eye in the simulator or the Mac app, and commits it. Fresh tester subagents go through each device, and every finding is verified before it's fixed. A running report in `docs/` lets the run resume after a usage limit, and ends as the morning report. It never pushes or uploads, and it never touches the owner's own copy of an app.
+
+Each project keeps its own facts (schemes, simulators, test bundle ID, tests, what's off limits, languages, release steps) in a "Long run" section of its `CLAUDE.md`. The skill writes that section on the first run if it's missing. `scripts/` has a simulator build, a sandboxed Mac test build under its own bundle ID, and archive-and-upload. `references/` has the project-file template, the tester brief and the report outline.
+
+---
+
+### App Style
+
+The look my SwiftUI apps share, and the standard every screen is held to. Content scrolls under the bar through a progressive blur (the soft scroll edge effect), never a colour scrim or a hard edge. Tab pages and Settings have large titles on the left, and two bar buttons share a capsule no wider than their icons. Every screen is checked in every size, theme, text size and language. Code samples come from Refrain, Timebound and NeuroCards. It loads for any UI work in those apps, and new preferences about the look are added here so they reach every app.
 
 ---
 
