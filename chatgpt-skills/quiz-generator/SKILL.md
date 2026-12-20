@@ -13,7 +13,7 @@ Generate multiple choice questions from PDF or Markdown content, as a quiz file 
 2. Verify accuracy. Where the material names or clearly implies a qualification and exam board (for example OCR A Level Computer Science), treat that specification as the authority on content and terminology. Where the source is wrong and you are confident of the correct version, use the corrected version and list the fix in the chat response. An error the material itself reveals counts as clear: a swapped table, a mislabelled diagram, a claim the rest of the material contradicts. Where you are not confident of the correct version, leave that content out and say why. Never mark a choice correct that you believe to be wrong, and never silently rewrite source content. Keep the source's wording only where it is a legitimate syllabus-level simplification, and leave out content the specification does not require (see Coverage)
 3. Identify the content worth remembering: definitions, laws, equations, units, the values candidates must know, conditions, named processes, and common explain/justify points. Treat bolded or highlighted text as a strong signal where formatting survives extraction. Set it apart from the background and illustration around it, which gets no questions
 4. Write questions covering the content worth remembering (see Coverage)
-5. Reread the finished quiz and fix exactly three things: a question that is only true with context it does not state, a wrong choice that is arguably correct, and choices that are slow to read (see Final Check)
+5. Reread the finished quiz and fix exactly four things: a question that is only true with context it does not state, a wrong choice that is arguably correct, choices that are slow to read, and a correct choice that stands out by its form (see Final Check)
 6. Mark the Core questions (see Core Questions)
 7. Output the quiz file (see Output Format)
 
@@ -25,13 +25,13 @@ If the user gives a quiz file they already have and asks for changes, see Editin
 
 - **One idea per question.** The question makes sense and has one clear answer before the choices are read. Not "Which of these is true?", but "What does the mitochondrion release energy from?"
 - **Clearly different wrong choices.** Take each wrong choice from a neighbouring idea in the same topic: the definition of a related term, a different law, the formula of a sibling function, a value from another part of the topic. Never write a near-copy of the correct choice with one word, sign or factor changed, except for the one tempting slip below. Each wrong choice is plainly wrong to someone who has studied the topic, and is the same kind of answer as the correct one (a term, a value, a formula), so none can be ruled out for being off the question
-- **At most one tempting slip.** One wrong choice may be the mistake learners really make, such as $\sin$ for $\cos$, a swapped pair or a forgotten square, when that mistake is the point of the question. The other wrong choices are obviously off
+- **At most one tempting slip.** One wrong choice may be the mistake learners really make, such as $\sin$ for $\cos$, a swapped pair or a forgotten square, when that mistake is the point of the question. The other wrong choices are obviously off to someone who has studied the topic, but each is still a real term, value or idea from it, never an invented one
 - **No "all of the above" or "none of the above"**, since the choices are reordered. Never ask "which of these is NOT"
-- **Two to four choices, four by default.** Use fewer only when there are not three clearly different wrong choices
+- **Two to four choices in all, four by default.** Correct and wrong choices count together: a question with two correct choices has at most two wrong ones, and one with three correct choices has one. Use fewer only when there are not enough clearly different wrong choices
 - **More than one correct choice only when the question's wording asks for several**, as in "Which of these are found in plant cells but not animal cells?". Never add "(Select all that apply)" or a count of correct choices to the question, since NeuroCards says so itself when a question has more than one. Never mark a choice correct that is only partly true, and never write two choices that mean the same
 - **Short choices.** The key word, phrase or value, not a sentence. Aim for 40 characters and keep to 60, except a formula that cannot be shorter. Never more than 500 characters
 - **No repeated wording.** Words every choice would share belong in the question, not in each choice: "How far above its base is the centre of mass of a uniform conical shell of height $h$?" with choices such as $\frac{1}{3}h$, not "On its axis, $\frac{1}{3}h$ above the base" four times
-- **Lengths may differ.** The choices do not have to match each other in length or detail. A correct choice that is a little longer or more precise is acceptable
+- **Same shape.** Every choice has about the same length and detail and is the same kind of answer. No choice carries an example, a qualifier or a word from the question that the others lack, so the correct one never stands out by its form. Same shape is not the same sentence: each wrong choice is a different idea, never the correct choice with its words swapped, rearranged or recombined
 - **Explanation.** One or two sentences on why the correct choice is correct and, where it helps, why the tempting slip is wrong. Leave it out for plain recall, where the answer is its own explanation
 - **True as phrased.** Every question is true read on its own, with no page around it. Name in the question the condition the answer depends on: "What happens to the internal energy of an insulated gas when it expands?", not "What happens to the internal energy of a gas when it expands?"
 - **Punctuation.** No em-dashes or semicolons in a question, choice or explanation. Use a comma, a colon before a list of values, or two sentences
@@ -58,11 +58,12 @@ A quiz asks about what a learner needs to remember for the exam, not everything 
 
 ## Final Check
 
-After writing the quiz, check for three failure modes only:
+After writing the quiz, check for four failure modes only:
 
 1. **Unstated context**: a question that is only true with context it does not state. Name the condition in the question (see True as phrased)
 2. **Arguably correct wrong choices**: a wrong choice that someone who knows the topic could defend. Replace it. A neighbouring idea can turn out to be true as well (1 Wb per m$^2$ is also a tesla), so check each one
 3. **Slow choices**: more than one wrong choice that is a near-copy of the correct one, a choice over 60 characters that is not a formula, or wording every choice repeats. Rewrite the choices
+4. **A correct choice that stands out**: longer or more detailed than the others, the only one with an example or qualifier, or the only one that repeats a word of the question, so someone who never studied the topic could pick it. Rewrite it or the others, keeping every choice short and every wrong choice a different idea (see Same shape)
 
 ## Core Questions
 

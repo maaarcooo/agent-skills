@@ -14,7 +14,7 @@ Skills are grouped by target platform. Each platform directory contains independ
 |-------|---------|-----------------|--------|
 | [extracting-pdfs](#extracting-pdfs) | Extract and clean PDF content to markdown | - | Active |
 | [flashcard-generator](#flashcard-generator) | Generate flashcard decks from study materials | flashcard-v3.15 | Active |
-| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.2 | Active |
+| [quiz-generator](#quiz-generator) | Generate multiple choice quizzes for NeuroCards from study materials, and edit them | quiz-v2.3 | Active |
 | [revision-notes-generator](#revision-notes-generator) | Create concise revision notes from study materials | notes-v3.6 | Active |
 | [handoff](#handoff) | Create structured handoff documents for session continuity | - | Active |
 | [discuss](#discuss) | Discuss and clarify direction before starting work | - | Active |
@@ -137,7 +137,7 @@ Generate multiple choice questions from PDF or Markdown content, as a quiz file 
 
 Given a quiz file exported from NeuroCards, it also changes what you ask for and returns the whole file, with every other question copied word for word so NeuroCards keeps their review history.
 
-**Current version:** `quiz-v2.2`
+**Current version:** `quiz-v2.3`
 
 > **Full documentation:** See [`claude-ai-skills/quiz-generator/README.md`](claude-ai-skills/quiz-generator/README.md) for the question rules, output format and final check.
 
@@ -287,7 +287,7 @@ The original PDF conversion skill using visual PDF understanding.
 
 ## Versioning
 
-This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.15` for `flashcard-generator`, `quiz-v2.2` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
+This repository uses per-skill version labels. The current study-generation labels are `flashcard-v3.15` for `flashcard-generator`, `quiz-v2.3` for `quiz-generator` and `notes-v3.6` for `revision-notes-generator`. See [Releases](../../releases) for version history.
 
 ## License
 
