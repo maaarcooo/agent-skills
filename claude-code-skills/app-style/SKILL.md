@@ -68,8 +68,8 @@ The code is in Timebound `Timebound/Settings/SheetScroll.swift` (`LargeSheetTitl
 ## Buttons in the bar
 
 - A single icon button gets its own round glass.
-- Two icon buttons sharing one glass capsule must be no wider than the two icons. The system's group spaces items as if they had words, which left Refrain's two icons 57 points apart on a 104-point capsule. Give each 40 × 44 points on a capsule of their own: `HStack(spacing: 0)` of the two, `.padding(.horizontal, 4)`, `.glassEffect(.regular.interactive(), in: .capsule)`, in a `ToolbarItem` with `.sharedBackgroundVisibility(.hidden)`. See Refrain's `Refrain/Design/BarPair.swift`.
-- Don't put a fixed frame or padding on an icon in a shared glass group: it widens the glass and leaves a gap in the middle. See NeuroCards commit 217cf771.
+- Two icon buttons share one glass capsule at the system's own width: a plain `ToolbarItemGroup` of the two (about 104 points on iPhone). Don't draw a tighter capsule of your own. Refrain tried an 88-point one (40 points to each icon), and on a real iPhone Marco found it too narrow. See Refrain's `Refrain/Design/BarPair.swift`.
+- Don't put a fixed frame or padding on an icon in a shared glass group either: it widens the glass past the system's width and leaves a gap in the middle. See NeuroCards commit 217cf771.
 - The Mac keeps its own toolbar buttons.
 
 ## The standard every screen is held to
