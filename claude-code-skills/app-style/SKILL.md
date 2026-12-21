@@ -72,6 +72,18 @@ The code is in Timebound `Timebound/Settings/SheetScroll.swift` (`LargeSheetTitl
 - Don't put a fixed frame or padding on an icon in a shared glass group either: it widens the glass past the system's width and leaves a gap in the middle. See NeuroCards commit 217cf771.
 - The Mac keeps its own toolbar buttons.
 
+## Settings and form sheets
+
+Settings, its pages and sheets made of rows (Get Info, an editor) look as Term's and NeuroCards' do:
+
+- **The page** is a shade darker than the system's raised sheet grey: `#141414` in dark, `#F7F7F7` in light. Set it as the sheet's `presentationBackground` too.
+- **Cards** are `#1A1A1A` (white in light), with a 1-point hairline edge (`#252525`, `#EBEBEB` in light), corner radius 24. Rows inside are inset 20 points and at least 52 tall, with a hairline between each two, inset 20 points on both sides.
+- **A card's label** sits above it at the card's edge (6 points in): DM Sans 11, semibold, tracked 1.5, in capitals, in the faintest ink. Give it its words as its accessibility label, so VoiceOver doesn't spell the capitals.
+- **A status chip**, such as iCloud's, is a capsule in a field face a shade below the card (black at 24% in dark, ink at 5% in light), with a coloured dot and a word or two.
+- **Build the cards yourself**, in a `ScrollView`. Don't use a grouped `Form` for them. A form draws each row as its own cell, and with DM Sans a row's height falls between pixels, so at some rows the cells don't meet and the page shows through as a faint line across the card. A form also can't draw an edge around a section. On the Mac, give switches `.toggleStyle(.switch)` and `.controlSize(.mini)`, and let their words take the row's width so the switch sits at the end.
+
+The code is in Refrain's `Refrain/Design/Cards.swift` (`CardPage`, `CardSection`, `Card`, `Eyebrow`, the row types), Term's `Term/UI/Forms.swift` (`FormCard`) and NeuroCards' `NeuroCards/Settings/SettingsGroups.swift`.
+
 ## The standard every screen is held to
 
 Check each of these by looking, on a simulator or the Mac app:
